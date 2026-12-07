@@ -6,7 +6,9 @@
 
 [简体中文](README.md) | English
 
-A [WorkBuddy](https://www.workbuddy.cn/) Skill that turns a rough plot, storyboard, scene description, or existing video copy into ready-to-use **Seedance 2.5** segmented video prompts and a complete set of asset-image prompts.
+An Agent Skill built to the open **Agent Skills** standard: it turns a rough plot, storyboard, scene description, or existing video copy into ready-to-use **Seedance 2.5** segmented video prompts and a complete set of asset-image prompts.
+
+**Cross-platform by design**: installable in WorkBuddy, Claude Code, Cursor, and any other tool that supports Agent Skills. The skill itself consists only of `SKILL.md` (YAML frontmatter + instructions) and `references/` — no platform-specific tool calls.
 
 No hardcoded accounts, characters, subjects, art styles, durations, or segment counts — the art style and timing are confirmed by the user step by step during the conversation.
 
@@ -28,29 +30,48 @@ zimeiti-rewrite-script-style/
 │   ├── project-profile.md      # Per-task variable sheet (collected from scratch, no defaults)
 │   ├── seedance-spec.md        # Seedance 2.5 template, ≤15s segmentation, asset images, QA
 │   └── example-60s.md          # Neutral placeholder delivery-format example
-└── skill-icon.png              # Skill icon (512×512)
+└── skill-icon.png              # Skill icon (512×512, optional)
 ```
 
 ## Installation
 
-### Option 1: Copy into the WorkBuddy skills directory
+Agent Skills are discovered by directory: simply copy the entire `zimeiti-rewrite-script-style` folder into your tool's skills directory. Common tools are listed below; other compatible tools work the same way.
 
-1. Download or clone this repository.
-2. Copy the entire `zimeiti-rewrite-script-style` folder into:
+### WorkBuddy
+
+1. Copy the entire folder to:
    - Windows: `%USERPROFILE%\.workbuddy\skills\`
    - macOS / Linux: `~/.workbuddy/skills/`
-3. Restart WorkBuddy and invoke it with `@skill:zimeiti-rewrite-script-style` in a conversation.
+2. Restart WorkBuddy and invoke it with `@skill:zimeiti-rewrite-script-style` in a conversation.
 
-### Option 2: Package as a zip and upload to the open platform
+### Claude Code
 
-1. Zip the `SKILL.md` + `references/` folders from this repository (the icon is selected separately and does **not** go into the zip).
-2. Sign in to the [WorkBuddy Open Platform](https://open.workbuddy.cn/) → developer verification → publish skill → upload the zip.
+1. Copy the entire folder to `~/.claude/skills/zimeiti-rewrite-script-style/`
+   - For a single project only, place it under `.claude/skills/` in the project root instead.
+2. Restart the session and invoke it with `/zimeiti-rewrite-script-style`.
+
+### Cursor (2.4+)
+
+1. Copy the entire folder to `~/.cursor/skills/zimeiti-rewrite-script-style/` (or `~/.agents/skills/`).
+2. Restart Cursor and invoke it with `/zimeiti-rewrite-script-style`.
+
+### Other tools
+
+Place the folder in the tool's skills directory (usually `~/.<tool-name>/skills/`). If the tool supports project-level skills, you can also put it in the project's skills directory.
+
+## About the frontmatter
+
+The frontmatter in `SKILL.md` contains the standard `name` and `description` fields, plus marketplace display fields (`display_name`, `description_zh`, `description_en`, `examples_zh`, `examples_en`, `version`, `author`) and `agent_created: true`. Tools such as Claude Code and Cursor only read `name` and `description`; the extra fields are ignored and do not affect usage.
 
 ## Usage
 
-Simply say "self-media script rewrite" (or the skill name) in a conversation and provide your plot, storyboard, scene description, or video copy. The skill will first expand the plot and ask you to confirm the art style, then provide a duration assessment, and only after confirmation will it output the segmented script and asset images.
+Invoke the skill by name (or just say one of the trigger words) and provide your plot, storyboard, scene description, or video copy. The skill will first expand the plot and ask you to confirm the art style, then provide a duration assessment, and only after confirmation will it output the segmented script and asset images.
 
 Trigger words: storyboard, scene description, plot expansion, duration assessment, segmented script, asset images, Seedance 2.5.
+
+## Publishing to a skill marketplace (optional)
+
+To publish on the WorkBuddy Open Platform: zip `SKILL.md` + `references/` (the icon is selected separately and does not go into the zip), then go through developer verification → publish skill → upload the zip → review. Other marketplaces have their own packaging requirements.
 
 ## License
 

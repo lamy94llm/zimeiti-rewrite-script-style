@@ -6,7 +6,9 @@
 
 简体中文 | [English](README_EN.md)
 
-一个 [WorkBuddy](https://www.workbuddy.cn/) Skill：把一段剧情、分镜、画面描写或已有视频文案，加工成可直接投喂 **Seedance 2.5** 的分段视频提示词与全套资产图提示词。
+一个遵循 **Agent Skills 开放标准** 的 Skill：把一段剧情、分镜、画面描写或已有视频文案，加工成可直接投喂 **Seedance 2.5** 的分段视频提示词与全套资产图提示词。
+
+**跨平台通用**：WorkBuddy、Claude Code、Cursor 以及任何支持 Agent Skills 标准的工具都可以安装使用。技能本体只有 `SKILL.md`（YAML frontmatter + 指令正文）和 `references/`，不含任何平台的专有工具调用。
 
 不绑定任何账号、角色、题材、画风、时长或分段数 —— 画风、时长等全部由用户在对话中逐字确认。
 
@@ -28,29 +30,48 @@ zimeiti-rewrite-script-style/
 │   ├── project-profile.md      # 本次任务变量表（每次从零收集，无默认值）
 │   ├── seedance-spec.md        # Seedance 2.5 模板、≤15s 分段、资产图、质检
 │   └── example-60s.md          # 中性占位的交付格式范例
-└── skill-icon.png              # 技能图标（512×512）
+└── skill-icon.png              # 技能图标（512×512，可选）
 ```
 
 ## 安装
 
-### 方式一：直接放到 WorkBuddy 技能目录
+Agent Skills 按目录识别：把整个 `zimeiti-rewrite-script-style` 文件夹放进所用工具的技能目录即可。以下列出常见工具，其他兼容工具同理。
 
-1. 下载或克隆本仓库
-2. 把整个 `zimeiti-rewrite-script-style` 目录复制到：
+### WorkBuddy
+
+1. 复制整个文件夹到：
    - Windows：`%USERPROFILE%\.workbuddy\skills\`
    - macOS / Linux：`~/.workbuddy/skills/`
-3. 重启 WorkBuddy，在对话中用 `@skill:zimeiti-rewrite-script-style` 唤起
+2. 重启 WorkBuddy，在对话中用 `@skill:zimeiti-rewrite-script-style` 唤起
 
-### 方式二：打包 zip 上传开放平台
+### Claude Code
 
-1. 把本仓库的 `SKILL.md` + `references/` 打成 zip（图标单独选，不进包）
-2. 登录 [WorkBuddy 开放平台](https://open.workbuddy.cn/) → 开发者认证 → 技能发布 → 上传 zip
+1. 复制整个文件夹到 `~/.claude/skills/zimeiti-rewrite-script-style/`
+   - 仅对单个项目生效可放到项目根目录的 `.claude/skills/` 下
+2. 重启会话，用 `/zimeiti-rewrite-script-style` 唤起
+
+### Cursor（2.4+）
+
+1. 复制整个文件夹到 `~/.cursor/skills/zimeiti-rewrite-script-style/`（或 `~/.agents/skills/`）
+2. 重启 Cursor，用 `/zimeiti-rewrite-script-style` 唤起
+
+### 其他工具
+
+放到对应工具的技能目录（通常形如 `~/.<工具名>/skills/`）即可；若工具支持项目级技能，也可放在项目内的技能目录。
+
+## 关于 frontmatter
+
+`SKILL.md` 的 frontmatter 包含标准的 `name` 和 `description` 字段，另附技能市场展示所需的字段（`display_name`、`description_zh`、`description_en`、`examples_zh`、`examples_en`、`version`、`author`）以及 `agent_created: true`。Claude Code、Cursor 等工具只读取 `name` 和 `description`，其余字段会被忽略，不影响使用。
 
 ## 用法
 
-在对话里直接说「自媒体改写+脚本」，然后给出剧情 / 分镜 / 画面描写 / 视频文案即可。Skill 会先扩写剧情并请你确认画风，再给出时长评估，确认后才出分段脚本和资产图。
+在对话里用技能名唤起（或直接说出触发词），然后给出剧情 / 分镜 / 画面描写 / 视频文案即可。Skill 会先扩写剧情并请你确认画风，再给出时长评估，确认后才出分段脚本和资产图。
 
 触发词：分镜脚本、画面描写、剧情扩充、时长评估、分段脚本、资产图、Seedance 2.5。
+
+## 发布到技能市场（可选）
+
+如需在 WorkBuddy 开放平台发布：把 `SKILL.md` + `references/` 打成 zip（图标单独选择，不进包），走开发者认证 → 技能发布 → 上传 zip → 审核。其他平台的市场按各自要求打包即可。
 
 ## 许可
 
