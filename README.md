@@ -4,6 +4,8 @@
   <img src="skill-icon.png" alt="图标" width="160">
 </p>
 
+简体中文 | [English](README_EN.md)
+
 一个 [WorkBuddy](https://www.workbuddy.cn/) Skill：把一段剧情、分镜、画面描写或已有视频文案，加工成可直接投喂 **Seedance 2.5** 的分段视频提示词与全套资产图提示词。
 
 不绑定任何账号、角色、题材、画风、时长或分段数 —— 画风、时长等全部由用户在对话中逐字确认。
